@@ -1,0 +1,147 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="flex-1 p-8 lg:p-12 h-screen overflow-y-auto relative z-0 bg-slate-50">
+  
+  <header class="flex justify-between items-end mb-10 pb-6 border-b border-slate-200">
+    <div>
+      <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center gap-3">
+        <div class="p-2 bg-indigo-100 rounded-xl">
+          <i data-lucide="database" class="text-indigo-600 w-6 h-6"></i>
+        </div>
+        Inventory Management
+      </h1>
+      <p class="text-slate-500 mt-2 text-sm font-medium">Control the backend catalog of your premium store.</p>
+    </div>
+    <a href="/add-product" class="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-5 py-3 rounded-xl flex items-center gap-2 font-semibold shadow-lg shadow-indigo-500/30 transition-all hover:shadow-indigo-500/40 hover:-translate-y-0.5">
+      <i data-lucide="plus" class="w-5 h-5"></i> Create Product
+    </a>
+  </header>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  <% products.forEach(p => { %>
+    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 transition-colors group flex flex-col">
+      <div class="flex gap-4 items-center mb-4">
+        <img src="<%= p.image %>" class="h-16 w-16 object-cover rounded-xl shadow-sm border border-slate-100"/>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-md font-bold text-slate-800 truncate"><%= p.name %></h2>
+          <p class="text-sm font-semibold text-slate-500">₹<%= p.price %></p>
+        </div>
+      </div>
+      
+      <div class="mt-auto pt-3 border-t border-slate-100 flex justify-end gap-2">
+        <button type="button" 
+                data-id="<%= p._id %>"
+                data-name="<%= p.name %>"
+                data-price="<%= p.price %>"
+                data-discount="<%= p.discount || 0 %>"
+                data-category="<%= p.category || 'General' %>"
+                onclick="openEditModal(this)"
+                class="px-3 py-2 bg-indigo-50 hover:bg-indigo-500 text-indigo-600 hover:text-white rounded-lg text-sm font-semibold flex items-center gap-1 transition-colors">
+          <i data-lucide="edit" class="w-4 h-4"></i> Edit
+        </button>
+        <a href="/delete/<%= p._id %>" class="px-3 py-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white rounded-lg text-sm font-semibold flex items-center gap-1 transition-colors">
+          <i data-lucide="trash-2" class="w-4 h-4"></i> Delete
+        </a>
+      </div>
+    </div>
+  <% }) %>
+  </div>
+</main>
+
+<!-- Edit Modal -->
+<div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm transition-opacity">
+  <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg p-8 relative transform scale-95 opacity-0 transition-all duration-300" id="editModalContent">
+    <button onclick="closeEditModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <h2 class="text-2xl font-bold text-slate-800 tracking-tight mb-6 flex items-center gap-2">
+      <i data-lucide="edit-3" class="w-6 h-6 text-indigo-600"></i> Edit Product
+    </h2>
+
+    <form id="editForm" method="POST" enctype="multipart/form-data" class="flex flex-col gap-5">
+      <div>
+        <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Product Name</label>
+        <input id="editName" name="name" type="text" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" required/>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Price (₹)</label>
+          <input id="editPrice" name="price" type="number" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" required/>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Discount (₹)</label>
+          <input id="editDiscount" name="discount" type="number" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" value="0"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Category</label>
+        <select id="editCategory" name="category" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer">
+          <option value="General">General</option>
+          <option value="Phone">Phone</option>
+          <option value="Laptop">Laptop</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Furniture">Furniture</option>
+          <option value="Home">Home</option>
+          <option value="Health">Health</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Replace Image (Optional)</label>
+        <input type="file" name="image" class="w-full text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"/>
+      </div>
+
+      <button type="submit" class="w-full mt-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-500/30 transition-all hover:-translate-y-0.5">
+        Save Changes
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  function openEditModal(btn) {
+    const id = btn.getAttribute('data-id');
+    const name = btn.getAttribute('data-name');
+    const price = btn.getAttribute('data-price');
+    const discount = btn.getAttribute('data-discount');
+    const category = btn.getAttribute('data-category');
+
+    const modal = document.getElementById('editModal');
+    const content = document.getElementById('editModalContent');
+    const form = document.getElementById('editForm');
+    
+    form.action = '/edit-product/' + id;
+    
+    document.getElementById('editName').value = name;
+    document.getElementById('editPrice').value = price;
+    document.getElementById('editDiscount').value = discount;
+    document.getElementById('editCategory').value = category;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => {
+      content.classList.remove('scale-95', 'opacity-0');
+      content.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  }
+
+  function closeEditModal() {
+    const modal = document.getElementById('editModal');
+    const content = document.getElementById('editModalContent');
+    
+    content.classList.remove('scale-100', 'opacity-100');
+    content.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }, 300);
+  }
+</script>
+</body>
+</html>

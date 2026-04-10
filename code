@@ -1,0 +1,7 @@
+<div class="w-1/5 bg-gray-200 p-5 h-screen">
+  <h2 class="text-xl mb-4">Menu</h2>
+  <a href="/home" class="btn block mb-2 bg-gray-500">Home</a>
+  <a href="/discount" class="btn block mb-2 bg-gray-500">Discount</a>
+  <a href="/cart" class="btn block mb-2 bg-gray-500">Cart</a>
+  <a href="/add-product" class="btn block mb-2 bg-gray-500">Add Product</a>
+</div>

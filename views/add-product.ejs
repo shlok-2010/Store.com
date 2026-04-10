@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="flex-1 p-8 lg:p-12 h-screen overflow-y-auto relative z-0 bg-slate-50 flex justify-center items-center">
+  <div class="absolute inset-0 flex p-20 justify-center items-center pointer-events-none -z-10 blur-[100px] opacity-20">
+    <div class="w-full h-full max-w-2xl bg-gradient-to-tr from-indigo-500 to-violet-500 rounded-full animate-pulse"></div>
+  </div>
+
+  <form action="/add-product" method="POST" enctype="multipart/form-data" class="bg-white/80 backdrop-blur-xl p-10 border border-white/40 shadow-2xl shadow-indigo-500/10 rounded-3xl w-full max-w-lg relative overflow-hidden group">
+    <!-- Decorative subtle border top -->
+    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
+
+    <header class="flex items-center gap-3 mb-8">
+      <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center">
+        <i data-lucide="plus-circle" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-slate-800 tracking-tight">Add Product</h2>
+        <p class="text-sm font-medium text-slate-500 mt-1">List a new item in your catalog</p>
+      </div>
+    </header>
+
+    <div class="flex flex-col gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Product Name</label>
+          <input name="name" type="text" placeholder="e.g. Premium Watch" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm" required/>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Category</label>
+          <select name="category" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm appearance-none cursor-pointer">
+            <option value="General">General</option>
+            <option value="Phone">Phone</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Home">Home</option>
+            <option value="Health">Health</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Base Price (₹)</label>
+          <input name="price" type="number" placeholder="0.00" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm" required/>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Discount (₹)</label>
+          <input name="discount" type="number" placeholder="0.00" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm" value="0"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Product Image</label>
+        <div class="border-2 border-dashed border-slate-300 rounded-xl p-6 hover:bg-slate-50 hover:border-indigo-400 transition-all text-center relative cursor-pointer">
+          <i data-lucide="image-plus" class="w-8 h-8 mx-auto text-slate-400 mb-2"></i>
+          <p class="text-sm font-medium text-slate-600">Click to upload an image file</p>
+          <input type="file" name="image" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required/>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full mt-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-500/30 transition-all hover:shadow-indigo-500/40 hover:-translate-y-1">
+        Publish Product
+      </button>
+    </div>
+  </form>
+</main>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
