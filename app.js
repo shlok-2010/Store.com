@@ -18,7 +18,6 @@ app.get('/', (req, res) => {
 app.get('/login', (req, res) => {
     res.render("login");
 } ); 
-
 app.get('/profile',isLoggedIn, (req, res) => {
     console.log(req.user);
     res.render("profile");
